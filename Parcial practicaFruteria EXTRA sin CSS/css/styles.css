@@ -1,0 +1,295 @@
+/* ==========================================================================
+   1. RESET GENERAL Y TIPOGRAFÍA
+   ========================================================================== */
+* {
+    margin: 0;                   /* Elimina los márgenes que los navegadores traen por defecto */
+    padding: 0;                  /* Elimina los rellenos por defecto */
+    box-sizing: border-box;      /* Hace que el padding y el border no alteren el ancho total fijado */
+    font-family: sans-serif;     /* Tipografía limpia y estándar sin serifas */
+}
+
+body {
+    background-color: #f0efef;   /* Fondo blanco limpio para toda la aplicación */
+    
+}
+
+
+/* ==========================================================================
+   2. HEADER / BARRA SUPERIOR (VERDE PLANO)
+   ========================================================================== */
+.header {
+    background-color: #00b050;   /* El color verde corporativo exacto de la muestra */
+    color: white;                /* Texto blanco para contrastar con el fondo verde */
+    padding: 12px 40px;          /* Espaciado interno: 12px arriba/abajo, 40px a los lados */
+    display: flex;               /* Activa Flexbox para alinear los elementos en línea */
+    justify-content: space-between; /* Distribuye los elementos: uno a la izquierda, otros al centro y derecha */
+    align-items: center;         /* Centra verticalmente todos los elementos de la barra */
+}
+
+/* Enlace del título principal "Frutería" */
+.header .logo-link {
+    text-decoration: none;       /* Quita el subrayado clásico de los enlaces HTML */
+    color: white;                /* Mantiene el texto de color blanco */
+    font-weight: bold;           /* Hace que resalte con texto en negrita */
+    font-size: 18px;             /* Tamaño del texto del logo */
+}
+
+/* Espacio reservado para el nombre del alumno en el centro */
+.nombreAlumno {
+    font-size: 14px;
+}
+
+/* Cuadro de entrada para buscar productos */
+.barra-busqueda {
+    padding: 4px 8px;            /* Espacio cómodo para escribir adentro */
+    width: 200px;                /* Ancho fijo para la barra de búsqueda */
+    border: 1px solid #ccc;      /* Borde gris claro sutil */
+    border-radius: 4px;          /* Bordes levemente redondeados (estilo píldora/caja) */
+    outline: none;               /* Quita el borde azul molesto que pone el navegador al hacer click */
+}
+
+/* Texto del contador de productos a la derecha */
+.carrito-resumen {
+    font-size: 14px;
+}
+
+
+/* ==========================================================================
+   3. ESTRUCTURA Y CONTENEDOR PRINCIPAL
+   ========================================================================== */
+.contenedor-principal {
+    width: 100%;                 /* Ocupa todo el ancho disponible de la pantalla */
+    padding: 20px 40px;          /* Margen interno para que el contenido no pegue contra los bordes físicos */
+}
+
+/* Títulos principales de las secciones ("Nuestras frutas" y "Carrito") */
+h2 {
+    text-align: center;          /* Centra horizontalmente los encabezados */
+    font-size: 24px;             /* Tamaño de letra destacado */
+    margin-top: 15px;            /* Separación con lo que esté arriba */
+    margin-bottom: 25px;         /* Separación con la grilla o los elementos de abajo */
+}
+
+
+/* ==========================================================================
+   4. CATÁLOGO DE FRUTAS (GRILLA DE PRODUCTOS)
+   ========================================================================== */
+.seccion-productos {
+    margin-bottom: 40px;         /* Empuja la sección del carrito hacia abajo dejando aire */
+}
+
+/* Caja que contiene los botones de ordenamiento */
+.botones-orden {
+    display: flex;               /* Alinea los botones uno al lado del otro */
+    justify-content: center;     /* Centra el grupo completo de botones en la pantalla */
+    gap: 10px;                   /* Separación exacta de 10px entre botón y botón */
+    margin-bottom: 25px;         /* Espacio inferior antes de que empiece la grilla */
+}
+
+/* Estilo estético para los botones grises de orden */
+.botones-orden button {
+    background-color: #f1f1f1;   /* Fondo gris muy claro */
+    border: 1px solid #767676;   /* Borde gris un poco más oscuro para definirlo */
+    padding: 4px 10px;           /* Relleno para que no queden textos apretados */
+    cursor: pointer;             /* Cambia el cursor a "mano" al pasar el mouse por encima */
+    font-size: 13px;             /* Tamaño de fuente legible pero compacto */
+}
+
+/* CUADRÍCULA DE FRUTAS: Clave para el diseño */
+.contenedor-productos {
+    display: grid;               /* Activa el modo CSS Grid para maquetar en columnas */
+    grid-template-columns: repeat(7, 1fr); /* Crea EXACTAMENTE 7 columnas iguales en la fila */
+    gap: 15px;                   /* Separación uniforme de 15px entre tarjetas (tanto horizontal como vertical) */
+}
+
+
+/* ==========================================================================
+   5. TARJETAS INDIVIDUALES DE FRUTAS
+   ========================================================================== */
+.tarjeta-fruta {
+    border: 1px solid #e0e0e0;   /* Recuadro gris claro que encierra a cada fruta */
+    border-radius: 4px;          /* Bordes redondeados de la tarjeta */
+    padding: 15px 10px;          /* Margen interno para separar el contenido del borde */
+    text-align: center;          /* Centra todos los textos e imágenes dentro de la tarjeta */
+    display: flex;               /* Usa flexbox internamente de forma vertical */
+    flex-direction: column;      /* Apila los elementos (img, h3, p, button) hacia abajo */
+    align-items: center;         /* Centra horizontalmente los componentes internos */
+    justify-content: space-between; /* Distribuye el espacio para que los botones queden alineados abajo */
+    background-color: #fff;      /* Fondo blanco para que resalte sobre cualquier fondo */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05); /* Sombra muy sutil debajo para dar profundidad */
+}
+
+/* Control de las imágenes de las frutas */
+.tarjeta-fruta img {
+    max-width: 90px;             /* Ancho máximo de la fruta */
+    height: 75px;                /* Altura fija para que todas las filas mantengan simetría */
+
+    margin-bottom: 10px;         /* Despegue inferior respecto al nombre */
+}
+
+/* Nombre de la fruta */
+.tarjeta-fruta h3 {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* Precio de la fruta */
+.tarjeta-fruta .precio {
+    font-size: 13px;
+    color: #444;                 /* Color gris oscuro suave para el precio */
+    margin-bottom: 15px;
+}
+
+/* Botón verde "Agregar a carrito" */
+.tarjeta-fruta button {
+    background-color: #00b050;   /* Mismo verde del header principal */
+    color: white;                /* Texto blanco */
+    border: none;                /* Elimina el borde tosco por defecto */
+    padding: 6px 10px;           /* Tamaño del botón */
+    font-size: 11px;             /* Texto compacto como el de la captura */
+    border-radius: 4px;          /* Bordes suavizados */
+    cursor: pointer;
+    width: 100%;                 /* Hace que el botón ocupe todo el ancho de su tarjeta */
+}
+
+
+/* ==========================================================================
+   6. SECCIÓN CARRITO (BLOQUE INFERIOR GRIS)
+   ========================================================================== */
+.seccion-carrito {
+    background-color: #f2f2f2;   /* Fondo gris ceniza idéntico a la imagen original */
+    margin: 0 -40px -20px -40px; /* TRUCO: Rompe el padding del contenedor para llegar hasta los bordes de la pantalla */
+    padding: 30px 40px;          /* Le devuelve el espacio de aire interno a los elementos del carrito */
+    min-height: 220px;           /* Altura mínima para mantener el bloque elegante si hay pocos ítems */
+    position: relative;          /* Obligatorio para poder posicionar el total de forma absoluta respecto a esta caja */
+}
+
+.seccion-carrito h2 {
+    margin-bottom: 20px;         /* Separación del título "Carrito" con los productos agregados */
+}
+
+/* Contenedor que centra la lista de compras */
+#items-carrito {
+    max-width: 600px;            /* Limita el ancho para que la lista no se estire indefinidamente */
+    margin: 0 auto;              /* Centra horizontalmente todo el bloque de la lista */
+    display: flex;               /* Organiza las filas verticalmente */
+    flex-direction: column;
+    gap: 15px;                   /* Separación de 15px entre cada producto agregado */
+}
+
+/* Cada fila de producto dentro del carrito */
+.item-carrito {
+    display: flex;               /* Convierte la fila en flexbox */
+    justify-content: space-between; /* Deja el texto a la izquierda y el botón eliminar a la derecha */
+    align-items: center;         /* Los alinea perfectamente en el centro vertical */
+}
+
+.txt-producto {
+    font-size: 15px;
+}
+
+/* Botón Rojo "Eliminar" */
+.btn-eliminar {
+    background-color: red;   /* Rojo puro de alerta */
+    color: white;
+    border: none;
+    padding: 5px 12px;           /* Tamaño estilizado */
+    font-size: 11px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Bloque del Total general (Abajo a la derecha) */
+.total-carrito {
+    position: absolute;          /* Lo saca del flujo y lo clava en un lugar específico */
+    bottom: 30px;                /* Ubicado a 30px del borde inferior del fondo gris */
+    right: 50px;                 /* Ubicado a 50px del borde derecho de la pantalla */
+    text-align: right;           /* Alinea los textos internamente a la derecha */
+}
+
+.total-carrito p {
+    font-size: 14px;
+    margin-bottom: 10px;         /* Despegue respecto al botón de vaciar */
+}
+
+/* Botón gris secundario "Vaciar carrito" */
+.btn-vaciar {
+    background-color: #7f8c8d;   /* Gris neutro */
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Texto informativo cuando el carrito no tiene productos */
+.carrito-vacio-contenedor {
+    text-align: center;          /* Centra el texto de "No hay elementos..." */
+    color: #666;                 /* Color gris tenue */
+    font-size: 15px;
+}
+
+
+/* ==========================================================================
+   7. DISEÑO ADAPTABLE (RESPONSIVE DESIGN)
+   ========================================================================== */
+@media (max-width: 1100px) {
+    /* Cuando la pantalla mide menos de 1100px (como una tablet o laptop chica) */
+    .contenedor-productos {
+        grid-template-columns: repeat(4, 1fr); /* Reduce la grilla de 7 a solo 4 columnas para que no se aplasten */
+    }
+}
+
+/* ==========================================================================
+   8. NUEVOS ESTILOS PARA LOS CONTROLES DEL CARRITO (EJERCICIOS 7 Y 9)
+   ========================================================================== */
+
+/* Contenedor que agrupa los botones + / - y el número de cantidad */
+.controles-cantidad {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Separación sutil entre los botones y el número */
+    background-color: #ffffff;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid #dbdbdb;
+}
+
+/* Estilo estético para los botoncitos redondos de + y - */
+.btn-sumar, .btn-restar {
+    background-color: #00b050; /* Verde corporativo igual al header */
+    color: white;
+    border: none;
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 50%; /* Los hace perfectamente redondos */
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+/* Efecto visual cuando pasás el mouse por encima del + o - */
+.btn-sumar:hover, .btn-restar:hover {
+    background-color: #00843c; /* Un verde un poco más oscuro */
+}
+
+/* Estilo para el número que muestra cuántas unidades llevás */
+.cantidad-item {
+    font-size: 14px;
+    font-weight: bold;
+    min-width: 15px;
+    text-align: center;
+}
+
+/* Asegura que la imagen/gif de carrito vacío mantenga proporciones elegantes */
+.carrito-vacio-contenedor img {
+    max-width: 120px; /* Tamaño controlado para que no ocupe toda la pantalla */
+    height: auto;
+    margin-bottom: 12px;
+}
